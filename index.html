@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>phoneez — iPhone Store</title>
+        <!-- =============================================================
+       FONT STRATEGY (as per phoneez brand guide):
+       - Sora         → Headings / Hero (geometric, slightly rounded)
+       - Nunito Sans  → Accent labels, promo pills, price tags
+       System-UI is used for body copy for that native iOS familiarity.
+  ============================================================== -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,800;6..12,900&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+        <script src="db.js" defer></script>
+        <script src="catalog.js" defer></script>
+        <script src="cart.js" defer></script>
+        <script src="compare.js" defer></script>
+        <script src="ui.js" defer></script>
+    </head>
+    <body>
+        <!-- =============================================================
+       NAVBAR
+       Sticky, transitions to solid on scroll via JS class toggle.
+       Contains: logo | nav links | search | cart | hamburger
+  ============================================================== -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-inner">
+                <!-- Wordmark: "phone" in navy, "ez" in Electric Orange #FF7A45 -->
+                <a href="#" class="logo" aria-label="phoneez home">
+                    phone
+                    <span class="logo-ez">ez</span>
+                    <span class="logo-bolt" aria-hidden="true">⚡</span>
+                </a>
+                <ul class="nav-links" role="list">
+                    <li>
+                        <a href="#hero">Home</a>
+                    </li>
+                    <li>
+                        <a href="#catalog">iPhones</a>
+                    </li>
+                    <li>
+                        <a href="#compare">Compare</a>
+                    </li>
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn-icon" id="searchToggle" aria-label="Toggle search">
+                        <!-- Magnifying glass icon -->
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                        >
+                            <circle cx="11" cy="11" r="8"/>
+                            <line
+                                x1="21"
+                                y1="21"
+                                x2="16.65"
+                                y2="16.65"
+                            />
+                        </svg>
+                    </button>
+                    <button class="btn-icon cart-btn" id="cartToggle" aria-label="Open cart">
+                        <!-- Shopping bag icon -->
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                        >
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                            <line
+                                x1="3"
+                                y1="6"
+                                x2="21"
+                                y2="6"
+                            />
+                            <path d="M16 10a4 4 0 01-8 0"/>
+                        </svg>
+                        <span class="cart-count" id="cartCount" aria-label="items in cart">0</span>
+                    </button>
+                    <button
+                        class="hamburger"
+                        id="menuToggle"
+                        aria-label="Open menu"
+                        aria-expanded="false"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+            <!-- Search bar — hidden by default, shown on searchToggle click -->
+            <div
+                class="search-bar"
+                id="searchBar"
+                hidden
+                role="search"
+            >
+                <input
+                    type="search"
+                    placeholder="Search iPhones…"
+                    id="searchInput"
+                    aria-label="Search iPhones"
+                    autocomplete="off"
+                >
+                <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+            </div>
+        </nav>
+        <!-- Mobile slide-in nav drawer -->
+        <div
+            class="mobile-nav"
+            id="mobileNav"
+            aria-hidden="true"
+            role="navigation"
+            aria-label="Mobile navigation"
+        >
+            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+            <ul role="list">
+                <li>
+                    <a href="#hero" onclick="closeMobileNav()">Home</a>
+                </li>
+                <li>
+                    <a href="#catalog" onclick="closeMobileNav()">iPhones</a>
+                </li>
+                <li>
+                    <a href="#compare" onclick="closeMobileNav()">Compare</a>
+                </li>
+                <li>
+                    <a href="#about" onclick="closeMobileNav()">About</a>
+                </li>
+            </ul>
+        </div>
+        <!-- =============================================================
+       HERO SECTION
+       Cinematic dark banner. Decorative CSS blobs create depth.
+       Floating CSS phone mockup reinforces the product category.
+  ============================================================== -->
+        <section class="hero" id="hero" aria-label="Hero">
+            <!-- Abstract background elements — purely decorative -->
+            <div class="hero-bg" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+                <div class="grid-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <p class="hero-eyebrow">New Arrivals — 2025</p>
+                <h1 class="hero-title">
+                    <span class="line">The future</span>
+                    <span class="line accent">fits in your</span>
+                    <span class="line">pocket.</span>
+                </h1>
+                <p class="hero-sub">Every iPhone. Every generation. One effortless store.</p>
+                <div class="hero-ctas">
+                    <a href="#catalog" class="btn btn-primary">Shop iPhones</a>
+                    <a href="#compare" class="btn btn-outline-light">Compare Models</a>
+                </div>
+                <!-- CSS-only phone illustration — no images needed here -->
+                <div class="hero-phone" aria-hidden="true">
+                    <div class="phone-shell">
+                        <div class="phone-notch-bar">
+                            <div class="phone-camera"></div>
+                        </div>
+                        <div class="phone-screen">
+                            <div class="phone-screen-ui">
+                                <span class="screen-time">9:41</span>
+                                <span class="screen-model">iPhone 17 Pro Max</span>
+                                <span class="screen-price">from $1,299</span>
+                                <div class="screen-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint" aria-hidden="true">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>Scroll</span>
+            </div>
+        </section>
+        <!-- =============================================================
+       STATS TICKER
+       Animated brand trust metrics strip.
+  ============================================================== -->
+        <div class="stats-strip" aria-label="Brand stats">
+            <div class="stats-inner">
+                <div class="stat">
+                    <strong>50,000+</strong>
+                    <span>Phones Sold</span>
+                </div>
+                <div class="stat-divider" aria-hidden="true">•</div>
+                <div class="stat">
+                    <strong>4.9★</strong>
+                    <span>Average Rating</span>
+                </div>
+                <div class="stat-divider" aria-hidden="true">•</div>
+                <div class="stat">
+                    <strong>Same Day</strong>
+                    <span>Dispatch</span>
+                </div>
+                <div class="stat-divider" aria-hidden="true">•</div>
+                <div class="stat">
+                    <strong>2-Year</strong>
+                    <span>Warranty</span>
+                </div>
+                <div class="stat-divider" aria-hidden="true">•</div>
+                <div class="stat">
+                    <strong>Free</strong>
+                    <span>Returns</span>
+                </div>
+            </div>
+        </div>
+        <!-- =============================================================
+       FILTER BAR + CATALOG HEADER
+       Sticky section that houses pill filters and sort dropdown.
+       #catalog is the anchor for "Shop iPhones" CTA.
+  ============================================================== -->
+        <section class="filter-section" id="catalog" aria-label="Filter options">
+            <div class="container">
+                <div class="catalog-header">
+                    <h2 class="section-title">All iPhones</h2>
+                    <span class="product-count" id="productCount" aria-live="polite">Loading…</span>
+                </div>
+                <div class="filter-bar" role="group" aria-label="Filter and sort">
+                    <!-- Filter pills — data-filter maps to series number in DB -->
+                    <div class="filter-pills" role="group" aria-label="Filter by iPhone series">
+                        <button class="pill active" data-filter="all" aria-pressed="true">All</button>
+                        <button class="pill" data-filter="17" aria-pressed="false">iPhone 17</button>
+                        <button class="pill" data-filter="16" aria-pressed="false">iPhone 16</button>
+                        <button class="pill" data-filter="15" aria-pressed="false">iPhone 15</button>
+                        <button class="pill" data-filter="14" aria-pressed="false">iPhone 14</button>
+                        <button class="pill" data-filter="13" aria-pressed="false">iPhone 13</button>
+                    </div>
+                    <!-- Sort control -->
+                    <div class="sort-wrap">
+                        <label for="sortSelect" class="visually-hidden">Sort products</label>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="price-asc">Price ↑</option>
+                            <option value="price-desc">Price ↓</option>
+                            <option value="name">Name A–Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =============================================================
+       PRODUCT GRID
+       Cards injected by catalog.js.
+       Each card: 4 images (gallery dots), name, specs pill, price,
+       "Add to Cart" + "Quick View" + "Compare" actions.
+  ============================================================== -->
+        <main class="catalog-section" id="catalogMain" aria-label="Product catalog">
+            <div class="container">
+                <div class="product-grid" id="productGrid" role="list">
+                    <!-- Shimmer placeholders — replaced by real cards on load -->
+                    <div class="shimmer-card" aria-hidden="true"></div>
+                    <div class="shimmer-card" aria-hidden="true"></div>
+                    <div class="shimmer-card" aria-hidden="true"></div>
+                    <div class="shimmer-card" aria-hidden="true"></div>
+                    <div class="shimmer-card" aria-hidden="true"></div>
+                    <div class="shimmer-card" aria-hidden="true"></div>
+                </div>
+                <!-- Empty state — shown when filter returns no results -->
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                    hidden
+                    aria-live="polite"
+                >
+                    <span>📱</span>
+                    <p>No iPhones match your filter.</p>
+                    <button class="btn btn-primary" onclick="resetFilter()">Show All</button>
+                </div>
+            </div>
+        </main>
+        <!-- =============================================================
+       COMPARE SECTION
+       Three slots. Selecting "Compare" on any card populates a slot.
+       When ≥2 slots filled, spec table renders below.
+  ============================================================== -->
+        <section class="compare-section" id="compare" aria-label="Compare iPhones">
+            <div class="container">
+                <div class="section-header center">
+                    <p class="eyebrow">Find Your Match</p>
+                    <h2 class="section-title">Compare Models</h2>
+                    <p class="section-sub">Pick up to 3 iPhones to compare specs side-by-side.</p>
+                </div>
+                <!-- Three drop slots -->
+                <div
+                    class="compare-slots"
+                    id="compareSlots"
+                    role="group"
+                    aria-label="Comparison slots"
+                >
+                    <div
+                        class="compare-slot"
+                        data-slot="0"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Compare slot 1, empty"
+                    >
+                        <div class="slot-empty">
+                            <span>+</span>
+                            <p>Add iPhone</p>
+                        </div>
+                    </div>
+                    <div class="vs-badge" aria-hidden="true">vs</div>
+                    <div
+                        class="compare-slot"
+                        data-slot="1"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Compare slot 2, empty"
+                    >
+                        <div class="slot-empty">
+                            <span>+</span>
+                            <p>Add iPhone</p>
+                        </div>
+                    </div>
+                    <div class="vs-badge" aria-hidden="true">vs</div>
+                    <div
+                        class="compare-slot"
+                        data-slot="2"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Compare slot 3, empty"
+                    >
+                        <div class="slot-empty">
+                            <span>+</span>
+                            <p>Add iPhone</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Spec comparison table — hidden until ≥2 phones chosen -->
+                <div class="compare-table-wrap" id="compareTableWrap" hidden>
+                    <div class="table-scroll">
+                        <table class="compare-table" id="compareTable" aria-live="polite">
+                            <!-- thead + tbody populated by compare.js --></table>
+                    </div>
+                    <div class="compare-actions">
+                        <button class="btn btn-ghost" id="clearCompare">Clear Comparison</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =============================================================
+       ABOUT / BRAND VALUE SECTION
+  ============================================================== -->
+        <section class="about-section" id="about" aria-label="About phoneez">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p class="eyebrow">Why phoneez?</p>
+                        <h2 class="section-title">
+                            Effortless.
+                            <br>
+                            Fast.
+                            <br>
+                            Human.
+                        </h2>
+                        <p class="about-body">We believe getting the right phone shouldn't feel like work. phoneez brings every iPhone — from the beloved 13 to the breathtaking 17 Pro Max — under one roof, with honest prices and zero jargon.</p>
+                        <ul class="perks-list" role="list">
+                            <li>
+                                <span class="perk-icon" aria-hidden="true">📦</span>
+                                <div>
+                                    <strong>Free delivery</strong>
+                                    <p>On all orders above $50</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="perk-icon" aria-hidden="true">🔒</span>
+                                <div>
+                                    <strong>Secure checkout</strong>
+                                    <p>256-bit SSL encryption</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="perk-icon" aria-hidden="true">♻️</span>
+                                <div>
+                                    <strong>Trade-in program</strong>
+                                    <p>Get credit for your old device</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="perk-icon" aria-hidden="true">🛠️</span>
+                                <div>
+                                    <strong>Same-day repairs</strong>
+                                    <p>Screen &amp; battery fixes</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="about-visual" aria-hidden="true">
+                        <div class="floating-card card-award">
+                            <span>🏆</span>
+                            <p>Best iPhone Store 2024</p>
+                        </div>
+                        <div class="floating-card card-rating">
+                            <span>⭐</span>
+                            <p>4.9 / 5 · 12,400 reviews</p>
+                        </div>
+                        <div class="floating-card card-speed">
+                            <span>⚡</span>
+                            <p>Same-day dispatch</p>
+                        </div>
+                        <!-- Big decorative phone blob -->
+                        <div class="about-blob"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =============================================================
+       FOOTER
+  ============================================================== -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="#" class="logo footer-logo">
+                            phone
+                            <span class="logo-ez">ez</span>
+                            ⚡
+                        </a>
+                        <p>The effortless way to own the latest iPhone.</p>
+                        <div class="social-links" aria-label="Social media">
+                            <a href="#" aria-label="Instagram">📸</a>
+                            <a href="#" aria-label="Twitter / X">🐦</a>
+                            <a href="#" aria-label="TikTok">🎵</a>
+                        </div>
+                    </div>
+                    <nav aria-label="Shop links">
+                        <h3>Shop</h3>
+                        <ul role="list">
+                            <li>
+                                <a href="#catalog">All iPhones</a>
+                            </li>
+                            <li>
+                                <a href="#" data-filter-nav="17">iPhone 17 Series</a>
+                            </li>
+                            <li>
+                                <a href="#" data-filter-nav="16">iPhone 16 Series</a>
+                            </li>
+                            <li>
+                                <a href="#" data-filter-nav="13">iPhone 13 Series</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <nav aria-label="Support links">
+                        <h3>Support</h3>
+                        <ul role="list">
+                            <li>
+                                <a href="#">Repairs</a>
+                            </li>
+                            <li>
+                                <a href="#">Trade-in</a>
+                            </li>
+                            <li>
+                                <a href="#">Warranty</a>
+                            </li>
+                            <li>
+                                <a href="#">Contact Us</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="footer-newsletter">
+                        <h3>Stay in the loop</h3>
+                        <p>New drops, promos, and repair tips.</p>
+                        <div class="newsletter-row">
+                            <input type="email" placeholder="your@email.com" aria-label="Email for newsletter">
+                            <button class="btn btn-primary btn-sm" onclick="subscribeNewsletter(this)">Go</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 phoneez. All rights reserved.</p>
+                    <p>Prices in USD · Not affiliated with Apple Inc.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- =============================================================
+       CART DRAWER (slides in from the right)
+       State managed in cart.js
+  ============================================================== -->
+        <aside
+            class="cart-drawer"
+            id="cartDrawer"
+            aria-label="Shopping cart"
+            aria-hidden="true"
+        >
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="btn-icon" id="cartClose" aria-label="Close cart">✕</button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <!-- Empty state -->
+                <div class="cart-empty" id="cartEmpty">
+                    <span aria-hidden="true">🛍️</span>
+                    <p>Your cart is empty</p>
+                    <button class="btn btn-primary btn-sm" onclick="closeCart();scrollToSection('#catalog')">Browse iPhones</button>
+                </div>
+                <!-- Cart items list — populated by cart.js -->
+                <ul class="cart-items-list" id="cartItemsList" role="list"></ul>
+            </div>
+            <div class="cart-footer" id="cartFooter" hidden>
+                <div class="cart-total-row">
+                    <span>Subtotal</span>
+                    <strong id="cartTotal">$0.00</strong>
+                </div>
+                <p class="cart-note">Taxes &amp; shipping calculated at checkout</p>
+                <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+                <button class="btn btn-ghost btn-full mt-sm" onclick="closeCart()">Continue Shopping</button>
+            </div>
+        </aside>
+        <!-- Dark overlay — closes cart / mobile nav when clicked -->
+        <div class="overlay" id="overlay" aria-hidden="true"></div>
+        <!-- =============================================================
+       TOAST NOTIFICATION (bottom-right, auto-dismisses)
+  ============================================================== -->
+        <div
+            class="toast"
+            id="toast"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+        ></div>
+        <!-- =============================================================
+       QUICK VIEW MODAL
+       Triggered by "Quick View" button on product cards.
+  ============================================================== -->
+        <!-- <div
+            class="modal-overlay"
+            id="modalOverlay"
+            hidden
+            aria-hidden="true"
+        >
+            <div
+                class="product-modal"
+                id="productModal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modalTitle"
+            >
+                <button class="modal-close-btn" id="modalClose" aria-label="Close quick view">✕</button>
+                <div id="modalContent">
+                    <!-- Populated by catalog.js openQuickView() -->
+    </div>
+    <!-- </div>
+        </div> -->
+    -->
+    <!-- =============================================================
+       SCRIPTS — Loaded in dependency order:
+         1. db.js       → In-memory database w/ SQL-like query API
+         2. catalog.js  → Renders grid, handles filters/sort/search
+         3. cart.js     → Cart state, drawer, totals
+         4. compare.js  → Comparison slots and spec table
+         5. ui.js       → Nav scroll, toasts, modal, misc UX
+  ============================================================== -->
+</body>
+</html>
